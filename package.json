@@ -1,0 +1,49 @@
+{
+  "author": "Mohamed Ahmed Marai Omar",
+  "description": "Zero-dependency TypeScript library to format and parse money amounts in Arabic contexts (EGP, SAR, AED, USD) with western/eastern digits and exact integer minor units.",
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/esm/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "money",
+    "currency",
+    "arabic",
+    "egp",
+    "sar",
+    "aed",
+    "format",
+    "parse",
+    "rtl",
+    "i18n"
+  ],
+  "license": "MIT",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "name": "@mohmad-dev/arabic-money-js",
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-dist-package-types.mjs",
+    "clean": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist', { recursive: true, force: true })\"",
+    "prepublishOnly": "npm test",
+    "test": "npm run build && node --test tests/arabic-money.test.mjs tests/cjs.test.cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "./dist/esm/index.d.ts",
+  "version": "0.1.0"
+}
