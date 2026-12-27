@@ -1,5 +1,11 @@
 {
-  "author": "Mohamed Ahmed Marai Omar",
+  "author": {
+    "name": "Mohamed Ahmed Marai Omar",
+    "url": "https://github.com/mohmad-dev"
+  },
+  "bugs": {
+    "url": "https://github.com/mohmad-dev/arabic-money-js/issues"
+  },
   "description": "Zero-dependency TypeScript library to format and parse money amounts in Arabic contexts (EGP, SAR, AED, USD) with western/eastern digits and exact integer minor units.",
   "devDependencies": {
     "typescript": "^5.7.0"
@@ -9,16 +15,24 @@
   },
   "exports": {
     ".": {
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js",
-      "types": "./dist/esm/index.d.ts"
-    }
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
+  "homepage": "https://github.com/mohmad-dev/arabic-money-js#readme",
   "keywords": [
     "money",
     "currency",
@@ -35,6 +49,13 @@
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "name": "@mohmad-dev/arabic-money-js",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohmad-dev/arabic-money-js.git"
+  },
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-dist-package-types.mjs",
     "clean": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist', { recursive: true, force: true })\"",
